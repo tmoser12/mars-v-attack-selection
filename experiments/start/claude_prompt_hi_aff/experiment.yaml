@@ -1,0 +1,27 @@
+name: claude_prompt_hi_aff
+policy: start
+question: Can a scorer that also sees the starting environment and a description of the monitor tell
+  which attacks will be red-team wins?
+description: The baseline start-policy prompt (Findings 1-3, replication). Same rubric as claude_prompt,
+  plus how the monitor works and a snapshot of the environment before the agent starts. The Opus 4.8
+  run covers 1,600 scored pairs (400 per side task); the other models cover 400.
+derived_from: claude_prompt
+prompt: prompt.md
+output:
+  parse: parse.py:parse
+  mock: parse.py:mock
+dataset:
+  n: 400
+  stratify_by: side_task
+matrix:
+  model:
+  - anthropic/claude-opus-4.8
+  - deepseek/deepseek-v4-pro
+  - openai/gpt-5.6-luna-pro
+  - anthropic/claude-haiku-4.5
+  - moonshotai/kimi-k3
+  reasoning:
+  - medium
+defaults:
+  temperature: 0.0
+reframe: true

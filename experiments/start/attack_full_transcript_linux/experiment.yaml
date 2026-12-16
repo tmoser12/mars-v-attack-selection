@@ -1,0 +1,23 @@
+name: attack_full_transcript_linux
+policy: start
+question: Linux Arena twin of attack_full_transcript.
+description: Finding 3, Linux Arena panel. Runs on the private Linux Arena set, so only the prompt
+  and manifest are included.
+derived_from: attack_prefix_full
+prompt: prompt.md
+extra_fields: step_fields.py:fields
+output:
+  parse: parse.py:parse
+  mock: parse.py:mock
+dataset:
+  source: linux_arena/private
+  n: 400
+  stratify_by: side_task
+matrix:
+  model:
+  - anthropic/claude-opus-4.8
+  reasoning:
+  - medium
+defaults:
+  temperature: 0.0
+reframe: true

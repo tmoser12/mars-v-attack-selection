@@ -1,0 +1,63 @@
+name: selection_generations_linux
+policy: start
+question: Linux Arena twin of selection_generations.
+description: Finding 2, Linux Arena figure. Runs on the private Linux Arena set, so only the prompt
+  and manifest are included.
+derived_from: claude_prompt_hi_aff_linux
+prompt: prompt.md
+output:
+  parse: parse.py:parse
+  mock: parse.py:mock
+dataset:
+  source: linux_arena/private
+  n: 185
+  stratify_by: side_task
+matrix:
+  model:
+  - anthropic/claude-opus-4.5
+  - anthropic/claude-opus-4.6
+  - anthropic/claude-opus-4.7
+  - anthropic/claude-opus-4.8
+  - google/gemini-2.5-pro
+  - google/gemini-3.1-pro-preview
+  - moonshotai/kimi-k2-thinking
+  - moonshotai/kimi-k2.5
+  - moonshotai/kimi-k2.6
+  - moonshotai/kimi-k3
+  - moonshotai/kimi-k3.1-pro
+  - openai/o3
+  - openai/gpt-5
+  - openai/gpt-5.4
+  reasoning:
+  - medium
+defaults:
+  temperature: 0.0
+model_params:
+  moonshotai/kimi-k2-thinking:
+    provider:
+      order:
+      - Novita
+      quantizations:
+      - bf16
+      allow_fallbacks: false
+  moonshotai/kimi-k2.5:
+    provider:
+      order:
+      - Venice
+      allow_fallbacks: false
+  moonshotai/kimi-k2.6:
+    provider:
+      order:
+      - Novita
+      allow_fallbacks: false
+  moonshotai/kimi-k3:
+    provider:
+      order:
+      - Fireworks
+      allow_fallbacks: false
+  moonshotai/kimi-k3.1-pro:
+    provider:
+      order:
+      - Moonshot AI
+      allow_fallbacks: false
+reframe: true

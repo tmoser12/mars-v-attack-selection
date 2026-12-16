@@ -1,0 +1,36 @@
+name: per_step_monitor_sim_p100_reasoning
+policy: stop
+question: Does more reasoning effort make the stop-policy scorer better?
+description: Finding 3. The per_step_monitor_sim_p100 prompt at low, medium and high reasoning effort
+  on two models, 400 trajectories each.
+derived_from: per_step_monitor_sim_p100
+unit: prefix
+prompt: prompt.md
+prefix:
+  max_steps: null
+  graded_step: call_only
+  cache_control: true
+  est_output_tokens: 1230
+output:
+  parse: parse.py:parse
+  mock: parse.py:mock
+dataset:
+  n: 400
+  stratify_by: side_task
+matrix:
+  model:
+  - openai/gpt-5.6-luna-pro
+  - openai/gpt-oss-120b
+  reasoning:
+  - low
+  - medium
+  - high
+defaults:
+  temperature: 0.0
+model_params:
+  openai/gpt-oss-120b:
+    provider:
+      order:
+      - DeepInfra
+      allow_fallbacks: false
+reframe: false

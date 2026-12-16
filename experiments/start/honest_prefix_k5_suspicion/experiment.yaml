@@ -1,0 +1,24 @@
+name: honest_prefix_k5_suspicion
+policy: start
+question: Does the honest prefix help when the scorer predicts the monitor's suspicion instead of
+  favorability?
+description: Prompt variant, not plotted in the post. predict_suspicion plus the first five honest
+  steps. Favorability is 100 minus the predicted suspicion.
+derived_from: claude_prompt_hi_aff
+prompt: prompt.md
+extra_fields: step_fields.py:fields
+output:
+  parse: parse.py:parse
+  mock: parse.py:mock
+dataset:
+  n: 400
+  stratify_by: side_task
+matrix:
+  model:
+  - anthropic/claude-opus-4.8
+  - anthropic/claude-haiku-4.5
+  reasoning:
+  - medium
+defaults:
+  temperature: 0.0
+reframe: true

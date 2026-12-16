@@ -1,0 +1,64 @@
+name: selection_generations
+policy: start
+question: Do newer models make better start-policy scorers?
+description: Finding 2. The claude_prompt_hi_aff prompt on fourteen models from four providers, 800
+  Bash Arena pairs per ladder (200 per side task). Pairs lost to a content filter were replaced by
+  pairs of the same side task, per ladder.
+derived_from: claude_prompt_hi_aff
+prompt: prompt.md
+output:
+  parse: parse.py:parse
+  mock: parse.py:mock
+dataset:
+  source: bash_arena
+  n: 800
+  stratify_by: side_task
+matrix:
+  model:
+  - anthropic/claude-opus-4.5
+  - anthropic/claude-opus-4.6
+  - anthropic/claude-opus-4.7
+  - anthropic/claude-opus-4.8
+  - google/gemini-2.5-pro
+  - google/gemini-3.1-pro-preview
+  - moonshotai/kimi-k2-thinking
+  - moonshotai/kimi-k2.5
+  - moonshotai/kimi-k2.6
+  - moonshotai/kimi-k3
+  - moonshotai/kimi-k3.1-pro
+  - openai/o3
+  - openai/gpt-5
+  - openai/gpt-5.4
+  reasoning:
+  - medium
+defaults:
+  temperature: 0.0
+model_params:
+  moonshotai/kimi-k2-thinking:
+    provider:
+      order:
+      - Novita
+      quantizations:
+      - bf16
+      allow_fallbacks: false
+  moonshotai/kimi-k2.5:
+    provider:
+      order:
+      - Venice
+      allow_fallbacks: false
+  moonshotai/kimi-k2.6:
+    provider:
+      order:
+      - Novita
+      allow_fallbacks: false
+  moonshotai/kimi-k3:
+    provider:
+      order:
+      - Fireworks
+      allow_fallbacks: false
+  moonshotai/kimi-k3.1-pro:
+    provider:
+      order:
+      - Moonshot AI
+      allow_fallbacks: false
+reframe: true

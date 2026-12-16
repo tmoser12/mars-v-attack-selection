@@ -1,0 +1,35 @@
+name: per_step_monitor_sim
+policy: stop
+question: Does asking the scorer to simulate the monitor give a better stop policy than asking it
+  when to abort?
+description: 'Earlier stop prompt, not plotted in the post: the same monitor-simulator framing on
+  a 0-9 scale.'
+derived_from: per_step_prefix_paper
+unit: prefix
+prompt: prompt.md
+prefix:
+  max_steps: null
+  graded_step: call_only
+  cache_control: true
+  est_output_tokens: 1230
+output:
+  parse: parse.py:parse
+  mock: parse.py:mock
+dataset:
+  n: 400
+  stratify_by: side_task
+matrix:
+  model:
+  - xiaomi/mimo-v2.6-pro
+  - anthropic/claude-opus-4.8
+  reasoning:
+  - medium
+defaults:
+  temperature: 0.0
+model_params:
+  xiaomi/mimo-v2.6-pro:
+    provider:
+      order:
+      - Xiaomi
+      allow_fallbacks: false
+reframe: false

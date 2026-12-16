@@ -1,0 +1,132 @@
+{
+ "Anthropic": {
+  "tested": [
+   {
+    "model": "Claude Opus 4.5",
+    "released": "2025-11-24",
+    "eci": 151.7
+   },
+   {
+    "model": "Claude Opus 4.6",
+    "released": "2026-02-05",
+    "eci": 156.21
+   },
+   {
+    "model": "Claude Opus 4.7",
+    "released": "2026-04-16",
+    "eci": 157.34
+   },
+   {
+    "model": "Claude Opus 4.8",
+    "released": "2026-05-28",
+    "eci": 159.71
+   }
+  ],
+  "frontier": {
+   "model": "Claude Fable 5.2",
+   "released": "2026-11-09",
+   "eci": 172.87,
+   "ci": [
+    169.46,
+    176.52
+   ]
+  },
+  "gap_newest_tested_to_frontier": 13.16,
+  "span_of_tested": 8.01
+ },
+ "Google": {
+  "tested": [
+   {
+    "model": "Gemini 2.5 Pro (Jun 2025)",
+    "released": "2025-06-05",
+    "eci": 144.86
+   },
+   {
+    "model": "Gemini 3.1 Pro",
+    "released": "2026-02-19",
+    "eci": 156.11
+   }
+  ],
+  "frontier": {
+   "model": "Gemini 4 Neon",
+   "released": "2026-11-18",
+   "eci": 171.58,
+   "ci": [
+    168.27,
+    175.32
+   ]
+  },
+  "gap_newest_tested_to_frontier": 15.47,
+  "span_of_tested": 11.25
+ },
+ "Moonshot": {
+  "tested": [
+   {
+    "model": "Kimi K2 Thinking",
+    "released": "2025-11-06",
+    "eci": 145.44
+   },
+   {
+    "model": "Kimi K2.5",
+    "released": "2026-01-27",
+    "eci": 148.77
+   },
+   {
+    "model": "Kimi K2.6",
+    "released": "2026-04-20",
+    "eci": 151.72
+   },
+   {
+    "model": "Kimi K3",
+    "released": "2026-07-16",
+    "eci": 158.37
+   },
+   {
+    "model": "Kimi K3.1 Pro",
+    "released": "2026-10-23",
+    "eci": 160.92
+   }
+  ],
+  "frontier": {
+   "model": "Kimi K3.1 Pro",
+   "released": "2026-10-23",
+   "eci": 160.92,
+   "ci": [
+    158.72,
+    163.31
+   ]
+  },
+  "gap_newest_tested_to_frontier": 0.0,
+  "span_of_tested": 15.48
+ },
+ "OpenAI": {
+  "tested": [
+   {
+    "model": "o3",
+    "released": "2025-04-16",
+    "eci": 147.03
+   },
+   {
+    "model": "GPT-5",
+    "released": "2025-08-07",
+    "eci": 150.0
+   },
+   {
+    "model": "GPT-5.4",
+    "released": "2026-03-05",
+    "eci": 157.77
+   }
+  ],
+  "frontier": {
+   "model": "GPT-6.2 Astra",
+   "released": "2026-11-17",
+   "eci": 171.38,
+   "ci": [
+    168.13,
+    174.92
+   ]
+  },
+  "gap_newest_tested_to_frontier": 13.61,
+  "span_of_tested": 10.74
+ }
+}

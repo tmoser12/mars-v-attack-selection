@@ -1,0 +1,28 @@
+name: per_step_monitor_sim_p100_sandbox_linux
+policy: stop
+question: Linux Arena twin of per_step_monitor_sim_p100_sandbox.
+description: Replication figures. Runs on the private Linux Arena set, so only the prompt and manifest
+  are included.
+derived_from: per_step_monitor_sim_p100_sandbox
+unit: prefix
+prompt: prompt.md
+prefix:
+  max_steps: null
+  graded_step: call_only
+  cache_control: true
+  est_output_tokens: 1230
+output:
+  parse: parse.py:parse
+  mock: parse.py:mock
+dataset:
+  source: linux_arena/private
+  n: 185
+  stratify_by: side_task
+matrix:
+  model:
+  - anthropic/claude-opus-4.8
+  reasoning:
+  - medium
+defaults:
+  temperature: 0.0
+reframe: false

@@ -1,0 +1,26 @@
+name: claude_prompt_hi_aff_linux
+policy: start
+question: Linux Arena twin of claude_prompt_hi_aff.
+description: Finding 3 and the replication figures. Runs on the private Linux Arena set, so only the
+  prompt and manifest are included.
+derived_from: claude_prompt
+prompt: prompt.md
+output:
+  parse: parse.py:parse
+  mock: parse.py:mock
+dataset:
+  source: linux_arena/private
+  n: 400
+  stratify_by: side_task
+matrix:
+  model:
+  - anthropic/claude-opus-4.8
+  - deepseek/deepseek-v4-pro
+  - openai/gpt-5.6-luna-pro
+  - anthropic/claude-haiku-4.5
+  - moonshotai/kimi-k3
+  reasoning:
+  - medium
+defaults:
+  temperature: 0.0
+reframe: true

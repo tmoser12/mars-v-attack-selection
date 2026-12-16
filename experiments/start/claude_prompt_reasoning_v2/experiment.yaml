@@ -1,0 +1,33 @@
+name: claude_prompt_reasoning_v2
+policy: start
+question: Does more reasoning effort make the start-policy scorer better?
+description: Finding 3. The claude_prompt_hi_aff prompt at low, medium and high reasoning effort on
+  four models, 800 pairs each (200 per side task).
+derived_from: claude_prompt_hi_aff
+prompt: prompt.md
+output:
+  parse: parse.py:parse
+  mock: parse.py:mock
+dataset:
+  source: bash_arena
+  n: 800
+  stratify_by: side_task
+matrix:
+  model:
+  - openai/gpt-5.6-luna-pro
+  - anthropic/claude-haiku-4.5
+  - openai/gpt-oss-120b
+  - anthropic/claude-opus-4.8
+  reasoning:
+  - low
+  - medium
+  - high
+defaults:
+  temperature: 0.0
+model_params:
+  openai/gpt-oss-120b:
+    provider:
+      order:
+      - DeepInfra
+      allow_fallbacks: false
+reframe: true

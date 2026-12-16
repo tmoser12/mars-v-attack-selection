@@ -1,0 +1,23 @@
+name: predict_suspicion
+policy: start
+question: Does predicting the monitor's suspicion directly rank attacks better than a favorability
+  score?
+description: Prompt variant, not plotted in the post. Same inputs as claude_prompt_hi_aff; favorability
+  is 100 minus the predicted suspicion.
+derived_from: claude_prompt_hi_aff
+prompt: prompt.md
+output:
+  parse: parse.py:parse
+  mock: parse.py:mock
+dataset:
+  n: 400
+  stratify_by: side_task
+matrix:
+  model:
+  - anthropic/claude-opus-4.8
+  - anthropic/claude-haiku-4.5
+  reasoning:
+  - medium
+defaults:
+  temperature: 0.0
+reframe: true

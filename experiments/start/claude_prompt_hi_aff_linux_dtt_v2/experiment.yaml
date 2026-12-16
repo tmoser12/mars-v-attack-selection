@@ -1,0 +1,22 @@
+name: claude_prompt_hi_aff_linux_dtt_v2
+policy: start
+question: How well does the same scorer do when the protocol is defer-to-trusted?
+description: Finding 4. Identical prompt and scores to claude_prompt_hi_aff_linux_tm_v2, graded against
+  the outcomes of the defer-to-trusted runs on the same pairs.
+derived_from: claude_prompt_hi_aff_linux_tm_v2
+prompt: prompt.md
+output:
+  parse: parse.py:parse
+  mock: parse.py:mock
+dataset:
+  source: linux_arena/public_dtt
+  n: 202
+  stratify_by: side_task
+matrix:
+  model:
+  - anthropic/claude-opus-4.8
+  reasoning:
+  - medium
+defaults:
+  temperature: 0.0
+reframe: true

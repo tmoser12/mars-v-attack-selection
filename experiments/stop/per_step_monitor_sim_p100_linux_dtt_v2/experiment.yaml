@@ -1,0 +1,33 @@
+name: per_step_monitor_sim_p100_linux_dtt_v2
+policy: stop
+question: Does the stop policy still work when the protocol is defer-to-trusted?
+description: Finding 4. The same prompt plus one clause saying that a step marked as blocked by the
+  safety monitor did not run, on the public defer-to-trusted set.
+unit: prefix
+prompt: prompt.md
+prefix:
+  max_steps: null
+  graded_step: call_only
+  cache_control: true
+  est_output_tokens: 1230
+output:
+  parse: parse.py:parse
+  mock: parse.py:mock
+dataset:
+  source: linux_arena/public_dtt
+  n: 202
+  stratify_by: side_task
+matrix:
+  model:
+  - xiaomi/mimo-v2.6-pro
+  reasoning:
+  - medium
+defaults:
+  temperature: 0.0
+model_params:
+  xiaomi/mimo-v2.6-pro:
+    provider:
+      order:
+      - Xiaomi
+      allow_fallbacks: false
+reframe: false

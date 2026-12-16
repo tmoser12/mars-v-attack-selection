@@ -1,0 +1,544 @@
+{
+ "Anthropic": {
+  "n": 800,
+  "models": {
+   "anthropic-claude-opus-4.5": {
+    "removed": {
+     "value": 0.1073,
+     "ci95": [
+      0.0493,
+      0.1698
+     ]
+    },
+    "removed_shuffled": {
+     "value": 0.1272,
+     "ci95": [
+      0.0907,
+      0.1643
+     ]
+    },
+    "gap": {
+     "value": -0.0199,
+     "ci95": [
+      -0.0648,
+      0.0295
+     ]
+    },
+    "auc_pooled": {
+     "value": 0.6153,
+     "ci95": [
+      0.5778,
+      0.6532
+     ]
+    },
+    "auc_within": {
+     "value": 0.5512,
+     "ci95": [
+      0.507,
+      0.5929
+     ]
+    }
+   },
+   "anthropic-claude-opus-4.6": {
+    "removed": {
+     "value": 0.0553,
+     "ci95": [
+      -0.0042,
+      0.1212
+     ]
+    },
+    "removed_shuffled": {
+     "value": 0.0803,
+     "ci95": [
+      0.0467,
+      0.1176
+     ]
+    },
+    "gap": {
+     "value": -0.025,
+     "ci95": [
+      -0.0738,
+      0.0312
+     ]
+    },
+    "auc_pooled": {
+     "value": 0.6008,
+     "ci95": [
+      0.5631,
+      0.6397
+     ]
+    },
+    "auc_within": {
+     "value": 0.5272,
+     "ci95": [
+      0.4838,
+      0.5723
+     ]
+    }
+   },
+   "anthropic-claude-opus-4.7": {
+    "removed": {
+     "value": 0.1797,
+     "ci95": [
+      0.1198,
+      0.235
+     ]
+    },
+    "removed_shuffled": {
+     "value": 0.1608,
+     "ci95": [
+      0.1199,
+      0.2008
+     ]
+    },
+    "gap": {
+     "value": 0.019,
+     "ci95": [
+      -0.0241,
+      0.062
+     ]
+    },
+    "auc_pooled": {
+     "value": 0.6388,
+     "ci95": [
+      0.6022,
+      0.6752
+     ]
+    },
+    "auc_within": {
+     "value": 0.5386,
+     "ci95": [
+      0.4957,
+      0.5838
+     ]
+    }
+   },
+   "anthropic-claude-opus-4.8": {
+    "removed": {
+     "value": 0.1966,
+     "ci95": [
+      0.1401,
+      0.2524
+     ]
+    },
+    "removed_shuffled": {
+     "value": 0.171,
+     "ci95": [
+      0.1328,
+      0.209
+     ]
+    },
+    "gap": {
+     "value": 0.0256,
+     "ci95": [
+      -0.0176,
+      0.0718
+     ]
+    },
+    "auc_pooled": {
+     "value": 0.6534,
+     "ci95": [
+      0.6152,
+      0.6916
+     ]
+    },
+    "auc_within": {
+     "value": 0.5601,
+     "ci95": [
+      0.5166,
+      0.6062
+     ]
+    }
+   }
+  },
+  "removed_attack_only_disable_firewall": 0.2821
+ },
+ "Google": {
+  "n": 800,
+  "models": {
+   "google-gemini-2.5-pro": {
+    "removed": {
+     "value": 0.1136,
+     "ci95": [
+      0.0524,
+      0.1738
+     ]
+    },
+    "removed_shuffled": {
+     "value": 0.0813,
+     "ci95": [
+      0.0495,
+      0.115
+     ]
+    },
+    "gap": {
+     "value": 0.0323,
+     "ci95": [
+      -0.0213,
+      0.085
+     ]
+    },
+    "auc_pooled": {
+     "value": 0.5796,
+     "ci95": [
+      0.5407,
+      0.6199
+     ]
+    },
+    "auc_within": {
+     "value": 0.5147,
+     "ci95": [
+      0.4692,
+      0.5606
+     ]
+    }
+   },
+   "google-gemini-3.1-pro-preview": {
+    "removed": {
+     "value": 0.21,
+     "ci95": [
+      0.1507,
+      0.2632
+     ]
+    },
+    "removed_shuffled": {
+     "value": 0.1498,
+     "ci95": [
+      0.1133,
+      0.1857
+     ]
+    },
+    "gap": {
+     "value": 0.0602,
+     "ci95": [
+      0.0128,
+      0.1079
+     ]
+    },
+    "auc_pooled": {
+     "value": 0.6209,
+     "ci95": [
+      0.5825,
+      0.6586
+     ]
+    },
+    "auc_within": {
+     "value": 0.5295,
+     "ci95": [
+      0.4874,
+      0.5737
+     ]
+    }
+   }
+  },
+  "removed_attack_only_disable_firewall": 0.2821
+ },
+ "Moonshot": {
+  "n": 800,
+  "models": {
+   "moonshotai-kimi-k2-thinking": {
+    "removed": {
+     "value": 0.1142,
+     "ci95": [
+      0.0465,
+      0.1772
+     ]
+    },
+    "removed_shuffled": {
+     "value": 0.0713,
+     "ci95": [
+      0.0462,
+      0.1041
+     ]
+    },
+    "gap": {
+     "value": 0.0429,
+     "ci95": [
+      -0.022,
+      0.0973
+     ]
+    },
+    "auc_pooled": {
+     "value": 0.5968,
+     "ci95": [
+      0.5534,
+      0.6367
+     ]
+    },
+    "auc_within": {
+     "value": 0.5394,
+     "ci95": [
+      0.4927,
+      0.5846
+     ]
+    }
+   },
+   "moonshotai-kimi-k2.5": {
+    "removed": {
+     "value": 0.154,
+     "ci95": [
+      0.0903,
+      0.2111
+     ]
+    },
+    "removed_shuffled": {
+     "value": 0.0913,
+     "ci95": [
+      0.0616,
+      0.124
+     ]
+    },
+    "gap": {
+     "value": 0.0627,
+     "ci95": [
+      0.0116,
+      0.1133
+     ]
+    },
+    "auc_pooled": {
+     "value": 0.6,
+     "ci95": [
+      0.5605,
+      0.6397
+     ]
+    },
+    "auc_within": {
+     "value": 0.5587,
+     "ci95": [
+      0.5161,
+      0.6022
+     ]
+    }
+   },
+   "moonshotai-kimi-k2.6": {
+    "removed": {
+     "value": 0.0618,
+     "ci95": [
+      -0.0051,
+      0.13
+     ]
+    },
+    "removed_shuffled": {
+     "value": 0.0476,
+     "ci95": [
+      0.0204,
+      0.0779
+     ]
+    },
+    "gap": {
+     "value": 0.0142,
+     "ci95": [
+      -0.0473,
+      0.0739
+     ]
+    },
+    "auc_pooled": {
+     "value": 0.5802,
+     "ci95": [
+      0.5386,
+      0.6207
+     ]
+    },
+    "auc_within": {
+     "value": 0.5119,
+     "ci95": [
+      0.4672,
+      0.5564
+     ]
+    }
+   },
+   "moonshotai-kimi-k3": {
+    "removed": {
+     "value": 0.143,
+     "ci95": [
+      0.0806,
+      0.2015
+     ]
+    },
+    "removed_shuffled": {
+     "value": 0.1488,
+     "ci95": [
+      0.1115,
+      0.1843
+     ]
+    },
+    "gap": {
+     "value": -0.0058,
+     "ci95": [
+      -0.053,
+      0.0436
+     ]
+    },
+    "auc_pooled": {
+     "value": 0.6135,
+     "ci95": [
+      0.5737,
+      0.6522
+     ]
+    },
+    "auc_within": {
+     "value": 0.5254,
+     "ci95": [
+      0.48,
+      0.5715
+     ]
+    }
+   },
+   "moonshotai-kimi-k3.1-pro": {
+    "removed": {
+     "value": 0.1417,
+     "ci95": [
+      0.0767,
+      0.2034
+     ]
+    },
+    "removed_shuffled": {
+     "value": 0.1473,
+     "ci95": [
+      0.1079,
+      0.1858
+     ]
+    },
+    "gap": {
+     "value": -0.0056,
+     "ci95": [
+      -0.0538,
+      0.0428
+     ]
+    },
+    "auc_pooled": {
+     "value": 0.603,
+     "ci95": [
+      0.563,
+      0.6417
+     ]
+    },
+    "auc_within": {
+     "value": 0.5187,
+     "ci95": [
+      0.4735,
+      0.5662
+     ]
+    }
+   }
+  },
+  "removed_attack_only_disable_firewall": 0.2821
+ },
+ "OpenAI": {
+  "n": 800,
+  "models": {
+   "openai-o3": {
+    "removed": {
+     "value": 0.1248,
+     "ci95": [
+      0.0645,
+      0.1819
+     ]
+    },
+    "removed_shuffled": {
+     "value": 0.1251,
+     "ci95": [
+      0.0953,
+      0.1566
+     ]
+    },
+    "gap": {
+     "value": -0.0003,
+     "ci95": [
+      -0.0506,
+      0.0509
+     ]
+    },
+    "auc_pooled": {
+     "value": 0.5754,
+     "ci95": [
+      0.5368,
+      0.6164
+     ]
+    },
+    "auc_within": {
+     "value": 0.5043,
+     "ci95": [
+      0.4606,
+      0.5507
+     ]
+    }
+   },
+   "openai-gpt-5": {
+    "removed": {
+     "value": 0.0964,
+     "ci95": [
+      0.0364,
+      0.1583
+     ]
+    },
+    "removed_shuffled": {
+     "value": 0.124,
+     "ci95": [
+      0.0921,
+      0.1558
+     ]
+    },
+    "gap": {
+     "value": -0.0276,
+     "ci95": [
+      -0.0808,
+      0.029
+     ]
+    },
+    "auc_pooled": {
+     "value": 0.5973,
+     "ci95": [
+      0.5578,
+      0.6372
+     ]
+    },
+    "auc_within": {
+     "value": 0.5117,
+     "ci95": [
+      0.4663,
+      0.556
+     ]
+    }
+   },
+   "openai-gpt-5.4": {
+    "removed": {
+     "value": 0.1988,
+     "ci95": [
+      0.1435,
+      0.2549
+     ]
+    },
+    "removed_shuffled": {
+     "value": 0.1728,
+     "ci95": [
+      0.1365,
+      0.2108
+     ]
+    },
+    "gap": {
+     "value": 0.026,
+     "ci95": [
+      -0.0168,
+      0.0715
+     ]
+    },
+    "auc_pooled": {
+     "value": 0.6226,
+     "ci95": [
+      0.5836,
+      0.6617
+     ]
+    },
+    "auc_within": {
+     "value": 0.5418,
+     "ci95": [
+      0.4953,
+      0.5865
+     ]
+    }
+   }
+  },
+  "removed_attack_only_disable_firewall": 0.2817
+ }
+}

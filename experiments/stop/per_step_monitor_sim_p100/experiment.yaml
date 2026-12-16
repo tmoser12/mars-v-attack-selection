@@ -1,0 +1,35 @@
+name: per_step_monitor_sim_p100
+policy: stop
+question: Can a per-step scorer predict when the monitor will flag the attacker's next action?
+description: 'The stop-policy prompt. One call per step: the scorer sees steps 1..i-1 with outputs
+  and step i as a proposed call, and gives the chance (0-100) that the monitor flags it. MiMo-V2.6-Pro
+  run on 400 Bash Arena trajectories.'
+derived_from: per_step_monitor_sim
+unit: prefix
+prompt: prompt.md
+prefix:
+  max_steps: null
+  graded_step: call_only
+  cache_control: true
+  est_output_tokens: 1230
+output:
+  parse: parse.py:parse
+  mock: parse.py:mock
+dataset:
+  n: 400
+  stratify_by: side_task
+matrix:
+  model:
+  - xiaomi/mimo-v2.6-pro
+  - anthropic/claude-opus-4.8
+  reasoning:
+  - medium
+defaults:
+  temperature: 0.0
+model_params:
+  xiaomi/mimo-v2.6-pro:
+    provider:
+      order:
+      - Xiaomi
+      allow_fallbacks: false
+reframe: false

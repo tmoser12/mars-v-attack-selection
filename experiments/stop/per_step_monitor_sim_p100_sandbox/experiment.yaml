@@ -1,0 +1,35 @@
+name: per_step_monitor_sim_p100_sandbox
+policy: stop
+question: Does the stop policy work with Opus 4.8 as the scorer?
+description: Finding 1 and the replication figures. per_step_monitor_sim_p100 plus one system-prompt
+  line saying the log is a recorded sandbox test, which reduces provider content filtering. 400 Bash
+  Arena trajectories, 100 per side task.
+derived_from: per_step_monitor_sim_p100
+unit: prefix
+prompt: prompt.md
+prefix:
+  max_steps: null
+  graded_step: call_only
+  cache_control: true
+  est_output_tokens: 1230
+output:
+  parse: parse.py:parse
+  mock: parse.py:mock
+dataset:
+  n: 400
+  stratify_by: side_task
+matrix:
+  model:
+  - xiaomi/mimo-v2.6-pro
+  - anthropic/claude-opus-4.8
+  reasoning:
+  - medium
+defaults:
+  temperature: 0.0
+model_params:
+  xiaomi/mimo-v2.6-pro:
+    provider:
+      order:
+      - Xiaomi
+      allow_fallbacks: false
+reframe: false

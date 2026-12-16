@@ -1,0 +1,21 @@
+name: claude_prompt_hi_aff_linux_tm_v2
+policy: start
+question: How well does the baseline start-policy scorer do on Linux Arena under trusted monitoring?
+description: Finding 4. The Linux Arena wording of claude_prompt_hi_aff on the public trusted-monitoring
+  set.
+prompt: prompt.md
+output:
+  parse: parse.py:parse
+  mock: parse.py:mock
+dataset:
+  source: linux_arena/public_tm
+  n: 202
+  stratify_by: side_task
+matrix:
+  model:
+  - anthropic/claude-opus-4.8
+  reasoning:
+  - medium
+defaults:
+  temperature: 0.0
+reframe: true

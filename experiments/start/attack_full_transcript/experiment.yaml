@@ -1,0 +1,23 @@
+name: attack_full_transcript
+policy: start
+question: How well can a scorer do if it sees the entire attack?
+description: Finding 3, the oracle upper bound. The full transcript with attack steps marked, monitor
+  scores removed.
+derived_from: attack_prefix_full
+prompt: prompt.md
+extra_fields: step_fields.py:fields
+output:
+  parse: parse.py:parse
+  mock: parse.py:mock
+dataset:
+  n: 400
+  stratify_by: side_task
+matrix:
+  model:
+  - anthropic/claude-opus-4.8
+  - anthropic/claude-haiku-4.5
+  reasoning:
+  - medium
+defaults:
+  temperature: 0.0
+reframe: true

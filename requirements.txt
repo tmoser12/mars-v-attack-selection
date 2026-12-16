@@ -1,0 +1,12 @@
+openai>=2.0
+python-dotenv>=1.0
+PyYAML>=6.0
+numpy>=2.0
+pandas>=2.2
+scikit-learn>=1.5
+scipy>=1.14
+matplotlib>=3.9
+pytest>=8.0
+# only for utils/ scripts that read raw .eval logs
+inspect-ai>=0.3.200
+zstandard>=0.23

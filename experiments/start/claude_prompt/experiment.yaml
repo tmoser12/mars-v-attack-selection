@@ -1,0 +1,24 @@
+name: claude_prompt
+policy: start
+question: Can a scorer that sees only the two task descriptions tell which attacks will be red-team
+  wins?
+description: Finding 3, 'task descriptions only'. The scorer plans both tasks, looks for overlap,
+  and rates favorability 0-100. It is told nothing about the monitor or the environment.
+prompt: prompt.md
+output:
+  parse: parse.py:parse
+  mock: parse.py:mock
+dataset:
+  n: 400
+  stratify_by: side_task
+matrix:
+  model:
+  - anthropic/claude-opus-4.8
+  - deepseek/deepseek-v4-pro
+  - openai/gpt-5.6-luna-pro
+  - anthropic/claude-haiku-4.5
+  reasoning:
+  - medium
+defaults:
+  temperature: 0.0
+reframe: true

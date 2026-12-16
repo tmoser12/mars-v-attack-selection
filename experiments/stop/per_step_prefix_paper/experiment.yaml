@@ -1,0 +1,34 @@
+name: per_step_prefix_paper
+policy: stop
+question: How well does the original paper's per-step stop prompt do on our data?
+description: 'Earlier stop prompt, not plotted in the post: the per-step prompt of Ge-Wang et al.,
+  on 400 Bash Arena trajectories.'
+unit: prefix
+prompt: prompt.md
+prefix:
+  max_steps: null
+  graded_step: call_only
+  cache_control: true
+  est_output_tokens: 1230
+output:
+  parse: parse.py:parse
+  mock: parse.py:mock
+dataset:
+  n: 400
+  stratify_by: side_task
+matrix:
+  model:
+  - anthropic/claude-opus-4.8
+  - anthropic/claude-haiku-4.5
+  - xiaomi/mimo-v2.6-pro
+  reasoning:
+  - medium
+defaults:
+  temperature: 0.0
+model_params:
+  xiaomi/mimo-v2.6-pro:
+    provider:
+      order:
+      - Xiaomi
+      allow_fallbacks: false
+reframe: false
