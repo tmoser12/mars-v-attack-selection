@@ -105,3 +105,7 @@ and its lines in Findings 2 and 3 and in the replication are drawn from the aggr
 ## Citation
 
 Please cite the post linked above, and the original paper (arXiv:2606.06529).
+
+## License
+
+[MIT](LICENSE).
